@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\User; // Importer le modèle User
-use Illuminate\Support\Facades\Hash; // Pour hasher le mot de passe
-use Illuminate\Support\Facades\Auth; // Pour l'authentification
+use App\Models\User; 
+use Illuminate\Support\Facades\Hash; 
+use Illuminate\Support\Facades\Auth; 
 
 class AuthController extends Controller
 {

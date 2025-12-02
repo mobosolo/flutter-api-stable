@@ -12,37 +12,68 @@ class ProductSeeder extends Seeder
      */
     public function run(): void
     {
-        // Création de 5 produits de démonstration
+
+
+        // URL de base de votre API, utilisée pour les images
+        $baseUrl = 'http://10.135.107.121:8000/';
+
+        // Création de 8 types de café différents
         $products = [
+            // 1. Arabica
             [
-                'name' => 'T-Shirt Coton Bio',
-                'description' => 'Un t-shirt classique en coton 100% biologique, doux et durable.',
-                'price' => 29.99,
-                'image_url' => 'https://placehold.co/300x300/4c7c8c/ffffff?text=T-SHIRT',
+                'name' => 'Grains Arabica Classique',
+                'description' => 'Doux, aromatique. Notes de caramel et d\'agrumes.',
+                'price' => 15.99,
+                'image_url' => $baseUrl . 'chocolate.jpg',
             ],
+            // 2. Robusta
             [
-                'name' => 'Casque Sans Fil Pro',
-                'description' => 'Un son haute fidélité avec réduction de bruit active. Idéal pour le voyage.',
-                'price' => 199.50,
-                'image_url' => 'https://placehold.co/300x300/c75b5b/ffffff?text=CASQUE',
+                'name' => 'Mélange Robusta Intense',
+                'description' => 'Corsé, puissant. Crème épaisse. Teneur élevée en caféine.',
+                'price' => 12.50,
+                'image_url' => $baseUrl . 'chocolatemilk.jpg',
             ],
+            // 3. Éthiopien Yirgacheffe (Single Origin)
             [
-                'name' => 'Clavier Mécanique RGB',
-                'description' => 'Clavier mécanique compact avec interrupteurs ultra-rapides et éclairage RGB personnalisable.',
-                'price' => 125.00,
-                'image_url' => 'https://placehold.co/300x300/a3cc69/000000?text=CLAVIER',
+                'name' => 'Éthiopie Yirgacheffe (Moka)',
+                'description' => 'Fruité, floral. Saveurs de jasmin et de bergamote. Rare.',
+                'price' => 18.99,
+                'image_url' => $baseUrl . 'decadent.jpg',
             ],
+            // 4. Colombien Supremo
             [
-                'name' => 'Montre Connectée Sport',
-                'description' => 'Suivi d\'activité, GPS intégré et autonomie de 7 jours. Compatible iOS et Android.',
-                'price' => 89.90,
-                'image_url' => 'https://placehold.co/300x300/34495e/ffffff?text=MONTRE',
+                'name' => 'Colombie Supremo',
+                'description' => 'Équilibré, corps moyen. Acidité vive, finale noisettée.',
+                'price' => 14.50,
+                'image_url' => $baseUrl . 'expresso.jpg',
             ],
+            // 5. Décaféiné
             [
-                'name' => 'Lampe de Bureau LED',
-                'description' => 'Lampe à intensité réglable avec port de charge USB. Design moderne et élégant.',
-                'price' => 45.99,
-                'image_url' => 'https://placehold.co/300x300/f39c12/ffffff?text=LAMPE',
+                'name' => 'Décaféiné Suisse',
+                'description' => 'Goût riche, sans caféine. Processus à l\'eau naturelle.',
+                'price' => 16.90,
+                'image_url' => $baseUrl . 'lata.jpg',
+            ],
+            // 6. Torréfaction Claire (Light Roast)
+            [
+                'name' => 'Torréfaction Claire (Aube)',
+                'description' => 'Léger, acide. Préserve les saveurs originales du grain.',
+                'price' => 13.00,
+                'image_url' => $baseUrl . 'milkshakes.jpg',
+            ],
+            // 7. Torréfaction Fonçée (Dark Roast)
+            [
+                'name' => 'Torréfaction Foncée (Nuit)',
+                'description' => 'Amertume prononcée. Notes de chocolat noir et fumées.',
+                'price' => 14.00,
+                'image_url' => $baseUrl . 'mocha.png',
+            ],
+            // 8. Kopi Luwak (Exemple Premium)
+            [
+                'name' => 'Kopi Luwak (Premium)',
+                'description' => 'Café premium, complexe. Extrêmement lisse et très rare.',
+                'price' => 59.99, // Prix élevé pour illustrer le premium
+                'image_url' => $baseUrl . 'salted.jpg',
             ],
         ];
 

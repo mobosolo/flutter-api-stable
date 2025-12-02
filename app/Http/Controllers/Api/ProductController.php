@@ -22,6 +22,4 @@ class ProductController extends Controller
             'products' => $products,
         ]);
     }
-
-    // Vous ajouterez ici les méthodes pour gérer la création/modification/suppression plus tard
 }

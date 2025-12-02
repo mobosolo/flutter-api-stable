@@ -11,7 +11,7 @@ use App\Http\Controllers\Api\CartController; // <-- NOUVEL IMPORT
 // ===================================
 
 // Authentification
-Route::post('/register', [AuthController::class, 'register']);
+// Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
 // Produits : Affichage de la liste des produits (souvent public pour l'écran d'accueil)
@@ -28,8 +28,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('cart')->controller(CartController::class)->group(function () {
         Route::get('/', 'index'); // Panier de l'utilisateur
         Route::post('/', 'store'); // Ajouter au panier de l'utilisateur
+        Route::put('/{cart_item}', 'update'); // Mettre à jour le panier de l'utilisateur
+        Route::delete('/{cart_item}', 'destroy'); // Vider le panier de l'utilisateur
         Route::post('/checkout', 'checkout'); // Paiement de l'utilisateur
     });
-
-    // TODO: Ajouter ici les routes pour le panier (cart) plus tard
 });

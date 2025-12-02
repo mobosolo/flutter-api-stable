@@ -8,6 +8,8 @@ use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Auth; // <-- AJOUT CRUCIAL 1: Pour vérifier l'utilisateur
+use Illuminate\Validation\ValidationException;
 
 class CartController extends Controller
 {
@@ -75,6 +77,57 @@ class CartController extends Controller
             'message' => $message,
             'cart_item' => $cartItem->load('product')
         ], 201);
+    }
+
+    /**
+     * Met à jour la quantité d'un article spécifique dans le panier.
+     * PUT /api/cart/{cart_item}
+     */
+    public function update(Request $request, CartItem $cartItem)
+    {
+        // 1. Vérification d'autorisation (s'assurer que l'utilisateur est le propriétaire de cet article)
+        if ($cartItem->user_id !== Auth::id()) {
+            return response()->json(['status' => 'error', 'message' => 'Non autorisé.'], 403);
+        }
+
+        try {
+            $validated = $request->validate([
+                'quantity' => 'required|integer|min:1',
+            ]);
+        } catch (ValidationException $e) {
+            return response()->json(['status' => 'error', 'message' => $e->getMessage()], 422);
+        }
+        
+        $newQuantity = $validated['quantity'];
+
+        // 2. Mettre à jour la quantité
+        $cartItem->quantity = $newQuantity;
+        $cartItem->save();
+
+        // 3. Renvoyer une réponse de succès (200 OK est attendu par Flutter)
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Quantité du panier mise à jour avec succès.',
+            'item' => $cartItem->load('product'),
+        ], 200);
+    }
+
+    /**
+     * Supprime un article du panier.
+     * DELETE /api/cart/{cart_item}
+     */
+    public function destroy(CartItem $cartItem)
+    {
+        // 1. Vérification d'autorisation
+        if ($cartItem->user_id !== Auth::id()) {
+            return response()->json(['status' => 'error', 'message' => 'Non autorisé.'], 403);
+        }
+
+        // 2. Supprimer l'article
+        $cartItem->delete();
+
+        // 3. Renvoyer une réponse 204 No Content (attendue par Flutter)
+        return response()->json(null, 204);
     }
 
     /**
